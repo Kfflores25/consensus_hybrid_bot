@@ -1,0 +1,11 @@
+pydantic==2.12.5
+httpx==0.28.1
+openai==2.30.0
+python-dotenv==1.2.1
+PyYAML==6.0.3
+tzdata==2026.2
+streamlit==1.55.0
+pytest==9.0.2
+MetaTrader5==5.0.5735 ; platform_system == "Windows"
+defusedxml==0.7.1
+pandas==2.3.3

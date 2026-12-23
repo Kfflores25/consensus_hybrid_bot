@@ -1,0 +1,123 @@
+execution_mode: SIMULATION
+offline_dev_mode: false
+weekly_enabled: false  # La revisión de pago requiere autorización separada.
+display_timezone: America/Tegucigalpa
+server_timezone: Europe/Athens
+scan_seconds: 120
+poll_seconds: 3
+account:
+  challenge_type: TWO_PHASE
+  stage: ASSESSMENT
+  initial_balance: 5000
+  split_pct: 80
+  reset_hour_server: 1
+  profile: EIGHTCAP_HYBRID
+  alpha: {}
+  gradual_exit: false
+  # Opcional para un arranque tardío con órdenes transmitidas. Clave login y fecha local de corte.
+  verified_snapshots: {}
+risk:
+  risk_per_trade_pct: 0.5
+  sl_atr: 1.5
+  tp_atr: 3.0
+  paper_triple_swap: false
+  slippage_bps: 0.5
+  max_move_bps: 5
+  max_leader_bps: 60
+  cooldown_minutes: 45
+  max_trades: 10
+  min_hold_seconds: 65
+  news_minutes: 15
+  lot_caps: {forex: 40, indices: 20, commodities: 10, XAUUSD: 30, crypto: 5, BTCUSD: 5}
+  commission: {forex: 5, indices: 5, commodities: 5, crypto: 0}
+  reference_leverage: {forex: 100, indices: 30, commodities: 20, crypto: 3}
+presets:
+  ONE_PHASE:
+    fees: {5000: 69, 10000: 119, 25000: 259, 50000: 429, 100000: 659, 200000: 1299}
+    minimum_days: {ASSESSMENT: 5, PAYOUT: 7}
+    daily: 0.04
+    daily_buffer: 0.025
+    total: 0.08
+    total_buffer: 0.06
+    targets: {ASSESSMENT: 0.10, PAYOUT: 0.05}
+    consistency: {PAYOUT: 0.30}
+    soft: 0.25
+    leverage: 100
+  TWO_PHASE:
+    fees: {5000: 59, 10000: 99, 25000: 219, 50000: 389, 100000: 599, 200000: 1199}
+    minimum_days: {ASSESSMENT: 3, QUALIFICATION: 3, PAYOUT: 5}
+    daily: 0.05
+    daily_buffer: 0.032
+    total: 0.10
+    total_buffer: 0.075
+    targets: {ASSESSMENT: 0.09, QUALIFICATION: 0.05, PAYOUT: 0.10}
+    consistency: {ASSESSMENT: 0.50, QUALIFICATION: 0.50, PAYOUT: 0.50}
+    soft: 0.40
+    leverage: 100
+  PERSONAL_UNRESTRICTED: null
+ai:
+  base_url: https://api.deepseek.com
+  model: deepseek-flash
+  weekly_model: deepseek-v4-pro
+  thinking: disabled
+  timeout_seconds: 12.0
+  alert_usd: 0.50
+  ceiling_usd: 1.00
+  ttl_hours: 2
+  per_minute: 3
+  per_hour: 20
+  http_per_minute: 12
+  http_per_hour: 80
+  weekly_max_tokens: 3000
+  cooldown_minutes: 45
+  prompt_tokens: 5000
+  retries: 2
+  web_per_day: 8
+  search_usd: 0.00075
+  peak_utc: [[1, 4], [6, 10]]
+  peak_weekdays: [0, 1, 2, 3, 4]
+  holidays_utc: []
+  # USD por millon de tokens
+  flash:
+    off_peak: {miss: 0.15, hit: 0.003, output: 0.60}
+    peak: {miss: 0.30, hit: 0.006, output: 1.20}
+  pro:
+    off_peak: {miss: 0.66, hit: 0.022, output: 1.98}
+    peak: {miss: 1.32, hit: 0.044, output: 3.96}
+
+broker:
+  adapter: MT5
+  magic_number: 748365
+  mt5_path: null
+  # MT5 utiliza risk.max_move_bps y server_timezone definidos arriba.
+  mt5_time_mode: SERVER_WALL  # Eightcap-Demo, reloj del servidor verificado en diciembre
+  max_deviation_points: 500
+  allow_sltp_fallback: false
+  deviation_points: 10  # Solo TradeLocker
+  max_tick_age_seconds: 180
+  tradelocker_environment: demo
+  tradelocker_leverage: null
+  tradelocker_specs: {}
+
+markets_config:
+  profiles:
+    EIGHTCAP_HYBRID: {alpha: 0.40, consensus_min: 55, specialist_min: 60, score_final_min: 62, standalone_min: 68}
+    PERSONAL_PURE_CONSENSUS: {alpha: 0.80, consensus_min: 65, specialist_min: 35, score_final_min: 65}
+  consensus_minutes: 30
+  min_clusters: 3
+  min_ratio: 0.75
+  watchlist_size: 30
+  min_capital: 50000
+  clone_seconds: 60
+  clone_hits: 3
+  calendar_provider: hybrid  # hybrid o tradingeconomics
+  calendar_file: null  # Un archivo de calendario completo tiene prioridad
+  opec_file: opec.json  # Relativo a BOT_HOME, solo en hybrid
+  energy_symbols: [WTI, BRENT, NATGAS]  # Añadir aquí futuros instrumentos energéticos
+  calendar_max_age_seconds: 3600
+  calendar_all_countries: true
+  calendar_currencies: [USD, EUR, GBP, JPY, CAD, AUD, CHF, CNY, Global]
+  rss_minutes: 20
+  rss_urls:
+    - https://www.federalreserve.gov/feeds/press_all.xml
+    - https://www.ecb.europa.eu/rss/press.html

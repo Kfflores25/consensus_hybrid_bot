@@ -1,0 +1,7 @@
+universe_mode: A
+symbols_a: [XAUUSD, XAGUSD, WTI]
+symbols_b: [XAUUSD, XAGUSD, WTI, BRENT, XPTUSD, NATGAS]
+max_spread_bps: 12
+min_volume_usd: 5000000
+min_atr_bps: 3
+external_feed: null

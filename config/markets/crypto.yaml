@@ -1,0 +1,7 @@
+universe_mode: A
+symbols_a: [BTCUSD, ETHUSD, SOLUSD]
+symbols_b: [BTCUSD, ETHUSD, SOLUSD, XRPUSD, BNBUSD, DOGEUSD, ADAUSD, AVAXUSD, LINKUSD]
+max_spread_bps: 20
+min_volume_usd: 50000000
+min_atr_bps: 3
+funding_extreme: 0.0003

@@ -1,0 +1,19 @@
+services:
+  bot:
+    build: .
+    init: true
+    command: ["python","-m","src.main","--offline"]
+    volumes:
+      - bot_state:/state
+      - ./config:/bot/config:ro
+  dashboard:
+    build: .
+    init: true
+    command: ["python","-m","streamlit","run","src/dashboard/app.py","--server.address=0.0.0.0","--server.headless=true","--browser.gatherUsageStats=false","--","--offline"]
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - bot_state:/state
+      - ./config:/bot/config:ro
+volumes:
+  bot_state: {}

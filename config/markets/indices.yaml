@@ -1,0 +1,7 @@
+universe_mode: A
+symbols_a: [US30, NAS100, SPX500, GER40]
+symbols_b: [US30, NAS100, SPX500, GER40, JPN225, UK100]
+max_spread_bps: 8
+min_volume_usd: 10000000
+min_atr_bps: 3
+max_correlated_indices: 1

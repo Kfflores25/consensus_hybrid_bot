@@ -1,0 +1,8 @@
+universe_mode: A
+symbols_a: [EURUSD, GBPUSD, USDJPY, USDCAD, AUDUSD]
+symbols_b: [EURUSD, GBPUSD, USDJPY, USDCAD, AUDUSD, NZDUSD, USDCHF, EURJPY, EURGBP, GBPJPY, AUDJPY]
+max_spread_bps: 4
+min_volume_usd: 10000000
+min_atr_bps: 3
+friday_cutoff_hours: 4
+max_currency_exposure: 2

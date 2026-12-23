@@ -1,0 +1,11 @@
+**
+!requirements.txt
+!config/
+!config/**/*.yaml
+!config/*.yaml
+!src/
+!src/**/*.py
+!src/**/*.sql
+**/.env
+**/__pycache__/
+**/*.sqlite*
